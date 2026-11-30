@@ -126,7 +126,7 @@
                                         </td>
                                     </tr>
                                     <tr class="collapse mt-2" id="exames_paciente_{{ grupo.grouper.id }}" data-bs-parent="#paciente-exames">
-                                        <td>
+                                        <td colspan="6">
                                             <div>
                                                 <nav class="row ms-2">
                                                     {% for agendamento in grupo.list %}
@@ -139,7 +139,7 @@
 
                                 {% empty %}
                                 <tr>
-                                    <td>
+                                    <td colspan="6">
                                         <p>
                                             Não existem exames agendados para esta data.
                                         </p>

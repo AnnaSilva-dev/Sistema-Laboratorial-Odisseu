@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}{{ block.super }} - Resultados{% endblock %}
 {% block content %}
 
@@ -16,6 +17,7 @@
     </p>
     <section class="container rounded-3 shadow-lg shadow-lg">
             <form method="GET" class="mb-4">
+                {% csrf_token %}
                 <div class="input-group py-3">
                     <input class="form-control shadow-lg border border-black"
                         type="text"
@@ -118,22 +120,17 @@
                                             </div>
                                         </td>
                                     </tr>
-                                    {% empty %}
-
+                                    {% endfor %}
+                                {% else %}
                                     <tr>
 
                                         <td colspan="6"
                                             class="text-center py-4 text-muted">
-
-                                            Nenhum usuário cadastrado.
-
+                                            Sem resultados para a digitalização
                                         </td>
 
                                     </tr>
-
-                                {% endfor %}
                                 {% endif %}
-
 
                             </tbody>
 
