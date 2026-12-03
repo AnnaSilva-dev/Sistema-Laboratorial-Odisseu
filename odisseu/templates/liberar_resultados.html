@@ -69,7 +69,7 @@
             <input type="text"
                 name="busca"
                 class="form-control shadow-lg border border-black"
-                placeholder="Pesquisar usuário..."
+                placeholder="Pesquisar paciente..."
                 value="{{ busca }}">
 
             <button type="submit" class="btn btn-success">
@@ -79,7 +79,10 @@
 
     </form>
 
-    <form method="POST" class="form-rotina">
+    <form method="POST" data-confirm="Deseja liberar resultados?"
+        data-confirm-title="Liberação"
+        data-confirm-button="Liberar"
+        class="form-rotina">
         {% csrf_token %}
 
         <div class="table-responsive">
@@ -127,7 +130,7 @@
                                 </a>
                             </td>
                         </tr>
-
+                        
                         <tr class="collapse linha-exames"
                             id="exames_paciente_{{ grupo.paciente.id }}_{{ forloop.counter }}"
                             data-bs-parent="#paciente-exames">
@@ -153,13 +156,13 @@
                                         </div>
 
                                     {% endfor %}
-
+                                        
                                 </div>
-
                             </td>
                         </tr>
+                       
 
-                    {% empty %}
+                        {% empty %}
 
                         <tr>
                             <td colspan="3" class="text-center py-4 text-muted">
@@ -171,20 +174,22 @@
 
                 </tbody>
             </table>
-
             {% if page_obj %}
                 <div class="d-flex justify-content-end bg-white p-3 mb-4">
-                    <button class="btn btn-success" type="submit"
-                        onclick="return confirm('Tem certeza que deseja liberar os resultados?')">
+                
+                    <button type="submit"
+                            class="btn btn-success">
                         <i class="bi bi-check-circle"></i>
                         Liberar selecionados
                     </button>
-                </div>
-            {% endif %}
-        </div>
-    </form>
 
-    <nav aria-label="Paginação">
+                </div>     
+            {% endif %}
+
+        </form>
+        </div>
+
+    <nav aria-label="Paginação" class="mt-5">
         <ul class="pagination justify-content-center">
 
             {% if page_obj.has_previous %}

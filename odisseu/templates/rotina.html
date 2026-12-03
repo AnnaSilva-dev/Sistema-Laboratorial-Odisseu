@@ -127,13 +127,9 @@
                                     </tr>
                                     <tr class="collapse mt-2" id="exames_paciente_{{ grupo.grouper.id }}" data-bs-parent="#paciente-exames">
                                         <td colspan="6">
-                                            <div>
-                                                <nav class="row ms-2">
-                                                    {% for agendamento in grupo.list %}
-                                                        {{ agendamento.get_exame_display }}{% if not forloop.last %}, {% endif %}
-                                                    {% endfor %}
-                                                </nav>
-                                            </div>
+                                            {% for agendamento in grupo.list %}
+                                                {{ agendamento.get_exame_display }}{% if not forloop.last %}, {% endif %}
+                                            {% endfor %}
                                         </td>
                                     </tr>
 
@@ -144,10 +140,6 @@
                                             Não existem exames agendados para esta data.
                                         </p>
                                     </td>
-                                    <!-- para completar a tabela (lembrar de consertar) -->
-                                    <td>
-                                    </td>
-                                    <td></td>
                                 </tr>
                                 {% endfor %}
                         </tbody>

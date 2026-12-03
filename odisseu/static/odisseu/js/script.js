@@ -4,6 +4,17 @@ const btnClaro = document.getElementById("btn-tema-claro");
 const btnEscuro = document.getElementById("btn-tema-escuro");
 const btnTema = document.getElementById("btn-tema");
 
+setInterval(() => {
+    fetch(window.location.pathname)
+        .then(response => response.text())
+        .then(html => {
+            const documento = new DOMParser().parseFromString(html, "text/html");
+
+            document.querySelector(".base").innerHTML =
+                documento.querySelector(".base").innerHTML;
+        });
+}, 10000);
+
 function aplicarTema(tema) {
 
     if (tema === "claro") {

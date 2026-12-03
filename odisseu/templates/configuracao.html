@@ -4,7 +4,7 @@
 
 {% block title %}{{ block.super }} - Configuração{% endblock %}
 
-{% block config %}
+{% block content %}
 <style>
     .avatar-container *{
         transition: 0.4s;
@@ -29,7 +29,7 @@
 
 </style>
 
-<nav class="mt-5 p-2">
+<nav class="p-2">
 
     <h1 id="titulo">
         <i class="bi bi-gear-fill" style="font-size: xx-large;"></i>
@@ -52,22 +52,21 @@
     </p>
 
 
-    <nav class="container row-gap-3">
-
-        <section class="row mt-3 rounded-3 p-3">
-            <div class="card col-2 border-0">
-                <nav class="avatar-container text-center">
+    <section class="container rounded-3 ">
+        <nav class="row mt-3 p-3">
+            <h6>Informações Pessoais</h6>
+            <div class="card col mt-3 border-0">
+                <nav class="avatar-container position-relative">
                     <img id="avatarSelecionado"
                         src="{% static 'odisseu/imgs/avatar1.png' %}"
                         class="rounded-circle border border-2 card-img"
                         style="object-fit: cover;">
 
-                    <div class="card-img-overlay mt-5 ms-4">
+                    <div class="card-img-overlay d-flex justify-content-center align-items-center p-0">
                         <button class="btn btn-sm btn-primary editar-avatar"
                                 type="button"
                                 data-bs-toggle="modal"
                                 data-bs-target="#modalAvatares">
-
                             <i class="bi bi-pencil-fill me-1"></i>
                             Alterar
                         </button>
@@ -82,116 +81,87 @@
 
             </div>
 
-            <div class="col-9 mt-4 ms-3">
-                <section class="row rounded-3 p-2" id="destaque">
-                    <h6>Informações:</h6>
-                    <nav class="col-6 px-3">
+            <div class="col-10 ms-3">
+                <nav>
+                    <h4>{{ request.user.username }}</h4>
 
-                        <h4>{{ request.user.username }}</h4>
+                    <span class="btn btn-sm btn-primary rounded-3"
+                        style="--bs-btn-padding-y: .25rem;
+                                --bs-btn-padding-x: .5rem;
+                                --bs-btn-font-size: .75rem;">
 
-                        <span class="btn btn-sm btn-primary rounded-3"
-                            style="--bs-btn-padding-y: .25rem;
-                                    --bs-btn-padding-x: .5rem;
-                                    --bs-btn-font-size: .75rem;">
+                        {{ perfil }}
 
-                            {{ perfil }}
+                    </span>
+                </nav>
 
-                        </span>
-                    </nav>
+                <p class="mt-1">
+                    <span class="bi bi-envelope-fill me-3"></span>
+                    {{ request.user.email }}
+                </p>
 
-                    <p class="mt-1">
-                        <span class="bi bi-envelope-fill me-3"></span>
-                        {{ request.user.email }}
-                    </p>
-
-                </section>
             </div>
+        </nav>
+        <nav class="mt-3 p-3">
+            <h6>Personalização</h6>
+            <p>Escolha o tema de sua preferência.</p>
 
-            
-            <nav class="row mt-3 rounded-3 p-3">
+            <div class="row g-3">
 
-                <div class="col-1">
+                <!-- TEMA CLARO -->
+                <div class="col-6">
+                    <div class="border border-primary rounded-3 p-3"
+                        id="btn-tema-claro">
 
-                    <span class="bi bi-palette-fill text-destaque"
-                        style="font-size: 10vh;"></span>
+                        <nav class="text-center">
+                            <span class="bi bi-sun" style="font-size: xx-large;"></span>
+                            <h3 style="font-size: small;">Claro</h3>
 
+                            <button type="button" class="btn btn-sm border-0 circle">
+                                <i class="bi bi-circle"></i>
+                            </button>
+                        </nav>
+
+                    </div>
                 </div>
 
+                <!-- TEMA ESCURO -->
+                <div class="col-6">
+                    <div class="border border-primary rounded-3 p-3"
+                        id="btn-tema-escuro">
 
-                <div class="col-10 mt-4 ms-3">
+                        <nav class="text-center">
+                            <span class="bi bi-moon" style="font-size: xx-large;"></span>
+                            <h3 style="font-size: small;">Escuro</h3>
 
-                    <h6>Tema do sistema:</h6>
+                            <button type="button" class="btn btn-sm border-0 circle">
+                                <i class="bi bi-circle"></i>
+                            </button>
+                        </nav>
 
-                    <nav class="row">
-
-
-                        <!-- TEMA CLARO -->
-                        <div class="col-md-5 card border border-primary rounded-3 mt-4 ms-3"
-                            id="destaque">
-
-                            <div class="card-body text-center"
-                                id="btn-tema-claro">
-
-                                <nav class="row text-center">
-
-                                    <span class="bi bi-sun"
-                                        style="font-size: xx-large;"></span>
-
-                                    <h3 style="font-size: small;">
-                                        Claro
-                                    </h3>
-
-                                    <button type="button"
-                                            class="btn btn-sm border-0 circle">
-
-                                        <i class="bi bi-circle"></i>
-
-                                    </button>
-
-                                </nav>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- TEMA ESCURO -->
-                        <div class="col-md-5 card border border-primary rounded-3 mt-4 ms-3"
-                            id="destaque">
-
-                            <div class="card-body text-center"
-                                id="btn-tema-escuro">
-
-                                <nav class="row text-center">
-
-                                    <span class="bi bi-moon"
-                                        style="font-size: xx-large;"></span>
-
-                                    <h3 style="font-size: small;">
-                                        Escuro
-                                    </h3>
-
-                                    <button type="button"
-                                            class="btn btn-sm border-0 circle">
-
-                                        <i class="bi bi-circle"></i>
-
-                                    </button>
-
-                                </nav>
-
-                            </div>
-
-                        </div>
-
-
-                    </nav>
-
+                    </div>
                 </div>
-            </nav>
 
-        </section>
+                <form method="POST"
+                    data-confirm="Deseja Sair de sua conta?"
+                    data-confirm-title="Desativar"
+                    data-confirm-button="Desativar"
+                    action="{% url 'inativar_usuario' request.user.id %}"
+                    class="d-inline">
 
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn btn-sm btn-danger">
+                        <span class="bi bi-box-arrow-left"></span>
+                        Sair da conta
+                    </button>
+
+                </form>
+
+            </div>
+        </nav>
+    </section>
         <div class="modal fade"
              id="modalAvatares"
              tabindex="-1"
@@ -298,4 +268,4 @@
 
 </script>
 
-{% endblock config %}
+{% endblock %}

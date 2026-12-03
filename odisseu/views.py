@@ -1026,10 +1026,12 @@ def config(request):
     else:
         perfil = 'Sem perfil'
 
-    return render(request, 'configuracao.html', {
-        'perfil': perfil
-    })
+    usuarios = User.objects.all().order_by('first_name', 'last_name', 'id')
 
+    return render(request, 'configuracao.html', {
+        'perfil': perfil,
+        'usuarios': usuarios
+    })
 from django.shortcuts import redirect
 from django.contrib import messages
 from .models import PerfilUsuario
