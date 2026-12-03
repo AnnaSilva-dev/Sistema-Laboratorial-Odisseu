@@ -113,6 +113,11 @@ body{
     background-color: var(--borda);
 }
 
+.data-link:hover{
+    color: var(--branco);
+    background-color: var(--verde);
+}
+
 .top{
     border-bottom: 2px solid var(--verde-claro);
     margin-top: 10px;

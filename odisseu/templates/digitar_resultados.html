@@ -5,7 +5,7 @@
     <h1 id="titulo">Digitar resultado</h1>
     <p id="subtitulo">Preencha os resultados do exame realizado.</p>
     <p>
-        <a class="link" href="{% url 'resultados' %}">
+        <a class="btn btn-success" href="{% url 'resultados' %}">
             < Resultados pendentes
         </a>
              {% if messages %}
@@ -16,8 +16,8 @@
                 {% endfor %}
             {% endif %}  
     </p>
-    <section class="container">
-        <div class="row rounded-2 p-4 shadow-lg">
+    <section class="container rounded-2">
+        <div class="row  p-4 shadow-lg">
             <nav class="col-6">
                 <h4 class="fw-bold">
                     {{ agendamento.paciente.nome }}
@@ -36,7 +36,7 @@
 
             <hr>
 
-            <nav class="container rounded-2 p-4 shadow-lg">
+            <section id="destaque" class="container rounded-2 p-4 shadow-lg">
                 <form method="POST"  
                         data-confirm="Tem certeza que deseja Salvar?"
                         data-confirm-title="Salvar Resultado"
@@ -50,20 +50,20 @@
                         {% if exame.secoes %}
                             {% for secao in exame.secoes %}
                                 <h3>{{ secao.nome }}</h3>
-                                <nav class="row mb-5 mt-3">
+                                <nav class="row mb-5 mt-3 border border-2 rounded-2 border-dark">
                                     <div class="col-12 rounded-3 shadow-lg">
                                             <div class="container p-2">
                                                 <nav class="row">
                                                     {% for parametro in secao.parametros %}
                                                         <div class="col-6">     
                                                             <label><strong>{{ parametro.nome }}</strong></label>
-                                                            <section class="container mb-4">
+                                                            <nav class="container mb-4">
                                                                 <input type="text" name="{{ parametro.nome }}" re
                                                                     class="form-control rounded-3">
                                                         
                                                                 {% if parametro.tipo == 'diferencial' %}%{% else %}{{ parametro.unidade }}{% endif %}
                                                                 <small>Valor de referência: {{ parametro.referencia }}</small>
-                                                            </section>
+                                                            </nav>
                         
                                                         </div>
                                                     {% endfor %}
@@ -103,7 +103,7 @@
                             <span class="bi bi-check-all"></span> Salvar resultado
                         </button>
 
-                        <button type="submit" class="btn btn-danger mb-3">
+                        <button type="submit" class="btn btn-danger px-4 py-1">
                             <span class="bi bi-x-circle"></span> Cancelar
                         </button>
                         
