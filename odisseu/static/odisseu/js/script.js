@@ -131,6 +131,21 @@ function iniciarEvento() {
     });
 }
 
+function atualizarLinkAtivo() {
+    const links = document.querySelectorAll(".navegacao a");
+    const paginaAtual = window.location.pathname;
+
+    links.forEach(link => {
+        link.classList.remove("active");
+
+        const linkUrl = new URL(link.href).pathname;
+
+        if (linkUrl === paginaAtual) {
+            link.classList.add("active");
+        }
+    });
+}
+
 function mascaras() {
     const cpf = document.querySelector(".cpf");
 
@@ -371,6 +386,7 @@ function atualizarConteudo() {
             }
 
             iniciarEventos();
+            atualizarLinkAtivo();
         })
         .catch(erro => console.error(erro));
 }
@@ -379,6 +395,7 @@ document.addEventListener("DOMContentLoaded", function () {
     temas();
     actions();
     iniciarEventos();
+    atualizarLinkAtivo();
 
     setInterval(atualizarConteudo, 10000);
 });

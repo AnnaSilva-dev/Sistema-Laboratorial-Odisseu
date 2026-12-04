@@ -108,6 +108,11 @@ body{
     white-space: nowrap;
 }
 
+.navegacao a.active {
+    background-color: var(--verde-claro);
+    color: var(--branco);
+}
+
 .navegacao .nav-link:hover {
     color: var(--branco);
     background-color: var(--borda);

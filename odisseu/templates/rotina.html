@@ -49,6 +49,7 @@
                         Remover Filtro
                     </a>
                 </form>
+
             </nav>
             <nav class="col-md-4 mt-4">
                     {% if page_obj %}
@@ -146,23 +147,19 @@
                     </table>
                 </div>
             </div>
-            <div class="col-2">
-                <div class="card d-block p-1 h-100 text-center" id="destaque">
-                    <ul class="list-unstyled">
-                        {% for dia in data_exames %}
-                            <li class="data-link rounded-2 p-2 border-bottom">
-                                <a class="nav-link" href="?data={{ dia|date:'Y-m-d' }}">
-                                    <i class="bi bi-calendar-fill me-2"></i>
-                                    {{ dia|date:'d/m/Y' }}
-                                </a>
-                            </li>
-                        {% empty %}
-                            <li class="text-muted">
-                                Nenhum exame agendado.
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
+            <div class="card d-block p-1 text-center" id="destaque">
+                {% for dia in data_exames %}
+                    <li class="data-link rounded-2 p-2 border-bottom">
+                        <a class="nav-link" href="?data={{ dia|date:'Y-m-d' }}">
+                            <i class="bi bi-calendar-fill me-2"></i>
+                            {{ dia|date:'d/m/Y' }}
+                        </a>
+                    </li>
+                {% empty %}
+                    <li class="text-muted">
+                        Nenhum exame agendado.
+                    </li>
+                {% endfor %}
             </div>
         </nav>
     </div>
