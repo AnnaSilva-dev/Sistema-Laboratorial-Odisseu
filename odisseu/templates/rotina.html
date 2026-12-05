@@ -7,10 +7,10 @@
 <h1 id="titulo">Rotinas Laboratoriais</h1>
 <p id="subtitulo">Pacientes e exames agendados para o dia selecionado</p>
 <p>
-    <a class="btn btn-sm btn-primary" href="{% url 'index' %}">
+    <a class="btn btn-sm btn-outline-primary" href="{% url 'index' %}">
         < Voltar
     </a>
-    <a href="{% url 'agendar_exame' %}" class="btn btn-sm btn-success">
+    <a href="{% url 'agendar_exame' %}" class="btn btn-sm btn-outline-success">
         + Agendar exame
     </a>
 </p>
@@ -44,14 +44,15 @@
                         </button>
                     
                     </div> 
-                    <a href="{% url 'rotina' %}" class="btn btn-sm btn-danger fw-bold rounded-3 px-3 py-2 shadow-lg mt-3">
-                        <i class="bi bi-trash3-fill"></i>
-                        Remover Filtro
-                    </a>
+                    
                 </form>
 
             </nav>
             <nav class="col-md-4 mt-4">
+                    <a href="{% url 'rotina' %}" class="btn btn-sm btn-danger fw-bold rounded-3 px-3 py-2 shadow-lg mt-3">
+                        <i class="bi bi-trash3-fill"></i>
+                        Remover Filtro
+                    </a>
                     {% if page_obj %}
 
                         <a
@@ -136,7 +137,7 @@
 
                                 {% empty %}
                                 <tr>
-                                    <td colspan="6">
+                                    <td colspan="6" rowspan="6">
                                         <p>
                                             Não existem exames agendados para esta data.
                                         </p>
@@ -156,7 +157,7 @@
                         </a>
                     </li>
                 {% empty %}
-                    <li class="text-muted">
+                    <li class="text-muted h-100">
                         Nenhum exame agendado.
                     </li>
                 {% endfor %}
@@ -164,60 +165,58 @@
         </nav>
     </div>
 
-            <nav aria-label="Paginação">
-                <ul class="pagination justify-content-center">
+    <nav aria-label="Paginação">
+        <ul class="pagination justify-content-center">
 
-                    {% if page_obj.has_previous %}
-                        <li class="page-item">
-                            <a class="page-link"
-                                href="?data={{ data|date:'Y-m-d' }}&page={{ page_obj.previous_page_number }}">
-                                Anterior
-                            </a>
-                        </li>
-                    {% else %}
-                        <li class="page-item disabled">
-                            <a class="page-link">Anterior</a>
-                        </li>
-                    {% endif %}
-
-
-                    {% for num in page_obj.paginator.page_range %}
-
-                        {% if page_obj.number == num %}
-                            <li class="page-item active">
-                                <a class="page-link">
-                                    {{ num }}
-                                </a>
-                            </li>
-                        {% else %}
-                            <li class="page-item">
-                                <a class="page-link"
-                                href="?data={{ data|date:'Y-m-d' }}&page={{ num }}">
-                                    {{ num }}
-                                </a>
-                            </li>
-                        {% endif %}
-
-                    {% endfor %}
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link"
+                        href="?data={{ data|date:'Y-m-d' }}&page={{ page_obj.previous_page_number }}">
+                        Anterior
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <a class="page-link">Anterior</a>
+                </li>
+            {% endif %}
 
 
-                    {% if page_obj.has_next %}
-                        <li class="page-item">
-                            <a class="page-link"
-                                href="?data={{ data|date:'Y-m-d' }}&page={{ page_obj.next_page_number }}">
-                                Próxima
-                            </a>
-                        </li>
-                    {% else %}
-                        <li class="page-item disabled">
-                            <a class="page-link">Próxima</a>
-                        </li>
-                    {% endif %}
+            {% for num in page_obj.paginator.page_range %}
 
-                </ul>
-            </nav>
-        </div>
-    </div>
+                {% if page_obj.number == num %}
+                    <li class="page-item active">
+                        <a class="page-link">
+                            {{ num }}
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link"
+                        href="?data={{ data|date:'Y-m-d' }}&page={{ num }}">
+                            {{ num }}
+                        </a>
+                    </li>
+                {% endif %}
+
+            {% endfor %}
+
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link"
+                        href="?data={{ data|date:'Y-m-d' }}&page={{ page_obj.next_page_number }}">
+                        Próxima
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <a class="page-link">Próxima</a>
+                </li>
+            {% endif %}
+
+        </ul>
+    </nav>
 </section>
 
 {% endblock %}

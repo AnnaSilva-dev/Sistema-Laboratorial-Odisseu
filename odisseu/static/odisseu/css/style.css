@@ -13,7 +13,7 @@
     --fundo: var(--verde-clarinho);
     --fundo-content: var(--verde-medio-claro);
     --texto: var(--preto-azulado);
-    --texto-secundario: #666;
+    --texto-secundario: #575757;
     --texto-destaque: var(--verde);
     --destaque: var(--verde-claro);
     --texto-input: var(--preto-azulado);
@@ -26,7 +26,7 @@
     --fundo-content: var(--verde);
     --texto: var(--verde-clarinho);
     --texto-destaque: var(--preto);
-    --texto-secundario: #999;
+    --texto-secundario: #bcbcbc;
     --destaque: var(--verde-clarinho);
     --texto-input: var(--verde);
     --card: var(--verde-medio-claro);
@@ -128,7 +128,7 @@ body{
     margin-top: 10px;
 }
 
-/* forms */ 
+/* estilo geral dos forms */ 
 
 .forms {
     display: inline;
@@ -388,7 +388,7 @@ input[type="date"]:valid, .perfil:valid, .paciente:valid {
 }
 
 #titulo {
-    font-size: 28px;
+    font-size: 35px;
     font-weight: 700;
     margin: 0 0 4px;
 }
@@ -559,3 +559,16 @@ input[type="checkbox"]:checked::after {
     background-color: #e8f5e9 !important;
     border-radius: 8px;
 }
+
+/* modificação geral das tabelas */
+
+.table-responsive{
+    border-radius: 5px;
+}
+
+.table-responsive table thead th {
+    background-color: var(--verde-clarinho) !important;
+    color: var(--preto-azulado) !important;
+    border-bottom: 2px solid #005541;;
+}
+

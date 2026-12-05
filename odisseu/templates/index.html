@@ -1,13 +1,26 @@
 {% extends "base.html" %} 
 {% load static %} 
 {% block title %}{{ block.super }}{% endblock %} 
+{% block index %}
+<div class="row p-3 top">
+    <section class="col-10 col-md-10 right-0">
+        <h4>
+            <button id="btn-tema" type="button" class="btn btn-outline-success">
+                <i class="bi bi-moon"></i>
+            </button>
+            Bom dia, {{ request.user.username }}! 
+        </h4>
+        <h5>{% now "l, j \d\e F \d\e Y" %}</h5>
+    </section>
+</div>
+{% endblock %}
 {% block content %} 
     <nav class="container-fluid"> 
         <div class="row g-3">   
             <nav class="col-md-4 col-xl-4"> 
                 <div class="card index"> 
                     <div class="card-body fundo-content rounded-3"> 
-                        <a href="{% url 'cadastrar_paciente' %}"> 
+                        <a href="{% url 'rotina' %}"> 
                             <nav class="row"> 
                                 <div class="col-md-12 col-lg-4 p-2 g-3"> 
                                     <img class="shadow-lg border border-3 rounded-circle border-success" src="{% static 'odisseu/imgs/logo.png' %}" style="width:100%;"> 
@@ -69,7 +82,7 @@
             <section class="col-md-12 col-xl-8 rounded-3 fundo-content"> 
                 <div class="p-5 rounded-3"> 
                     <h4><span class="bi bi-bar-chart-line-fill"></span>  Desempenho do mês</h4> 
-                    <nav class="rounded-3 p-4" id="destaque"> 
+                    <nav class="rounded-3 p-4 btn" id="destaque" href="{% url 'relatorios' %}"> 
                         <h5> 
                             Total de exames realizados 
                         </h5> 
