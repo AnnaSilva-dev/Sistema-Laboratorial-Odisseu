@@ -74,7 +74,7 @@
                             <div class="container-fluid mb-2">
                                 <li class="nav-item">
                                     <a class="nav-link text-tema" href="{% url 'rotina' %}">
-                                        <span class="bi bi-search p-2"></span> Consultar rotinas
+                                        <span class="bi bi-search p-2"></span> Consultar Exames
                                     </a>
                                 </li>
                             </div>
@@ -88,7 +88,7 @@
                                 {% if user|can:'digitar_resultados' %}
                                 <li class="nav-item">
                                     <a class="nav-link text-tema" href="{% url 'resultados' %}">
-                                        <span class="bi bi-clipboard2-plus p-2"></span> Resultados de pacientes
+                                        <span class="bi bi-clipboard2-plus p-2"></span> Digitar exames
                                     </a>
                                 </li>
                                 {% endif %}
