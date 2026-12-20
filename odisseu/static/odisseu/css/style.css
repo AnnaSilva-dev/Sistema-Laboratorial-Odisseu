@@ -466,15 +466,14 @@ input[type="checkbox"]:checked::after {
 }
 
 .modal-odisseu {
-    background-color: var(--preto-azulado);
-    color: var(--branco);
+    background-color: var(--branco);
+    color: var(--preto-azulado);
     border: 1px solid var(--verde);
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-.modal-odisseu .modal-header,
-.modal-odisseu .modal-footer {
+.modal-odisseu .modal-header {
     border-color: rgba(0, 134, 102, 0.35);
 }
 
@@ -483,26 +482,33 @@ input[type="checkbox"]:checked::after {
 }
 
 .modal-odisseu .btn-close {
+    color: #010806 !important;
     filter: invert(1);
 }
 
-.modal-odisseu .btn-cancelar {
-    background-color: transparent;
+.modal-odisseu .btn-confirmar {
+    background-color: var(--verde-claro);
     color: var(--branco);
-    border: 1px solid var(--verde-claro);
+    border: 1px solid var(--verde);
+}
+
+.modal-odisseu .btn-confirmar:hover {
+    background-color: var(--verde);
+    color: var(--branco);
+    border: 1px solid var(--verde-clarinho);
 }
 
 .modal-odisseu .btn-cancelar:hover {
-    background-color: var(--verde);
+    background-color: var(--vermelho);
 }
 
-.modal-odisseu .btn-excluir {
+.modal-odisseu .btn-cancelar {
     background-color: #dc3545;
     color: white;
     border: none;
 }
 
-.modal-odisseu .btn-excluir:hover {
+.modal-odisseu .btn-cancelar:hover {
     background-color: #bb2d3b;
 }
 
