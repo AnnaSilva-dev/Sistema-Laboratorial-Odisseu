@@ -1,16 +1,7 @@
 
-const btnClaro = document.getElementById("btn-tema-claro");
-const btnEscuro = document.getElementById("btn-tema-escuro");
-const btnTema = document.getElementById("btn-tema");
-
 function aplicarTema(tema) {
-    if (tema === "claro") {
-        document.body.classList.remove("modo-escuro");
-        document.body.classList.add("modo-claro");
-    } else {
-        document.body.classList.remove("modo-claro");
-        document.body.classList.add("modo-escuro");
-    }
+    document.body.classList.remove("modo-claro", "modo-escuro");
+    document.body.classList.add(tema === "claro" ? "modo-claro" : "modo-escuro");
 
     localStorage.setItem("tema", tema);
     atualizarBotoesTema();
@@ -18,6 +9,10 @@ function aplicarTema(tema) {
 
 function atualizarBotoesTema() {
     const temaAtual = localStorage.getItem("tema");
+
+    const btnClaro = document.getElementById("btn-tema-claro");
+    const btnEscuro = document.getElementById("btn-tema-escuro");
+    const btnTema = document.getElementById("btn-tema");
 
     if (btnClaro && btnEscuro) {
         const iconeTemaClaro = btnClaro.querySelector("i");
@@ -43,24 +38,24 @@ function atualizarBotoesTema() {
 }
 
 function temas() {
-    if (btnClaro) {
-        btnClaro.addEventListener("click", function () {
+    document.addEventListener("click", function (event) {
+        const btnClaro = event.target.closest("#btn-tema-claro");
+        const btnEscuro = event.target.closest("#btn-tema-escuro");
+        const btnTema = event.target.closest("#btn-tema");
+
+        if (btnClaro) {
             aplicarTema("claro");
-        });
-    }
+        }
 
-    if (btnEscuro) {
-        btnEscuro.addEventListener("click", function () {
+        if (btnEscuro) {
             aplicarTema("escuro");
-        });
-    }
+        }
 
-    if (btnTema) {
-        btnTema.addEventListener("click", function () {
+        if (btnTema) {
             const temaAtual = localStorage.getItem("tema");
             aplicarTema(temaAtual === "escuro" ? "claro" : "escuro");
-        });
-    }
+        }
+    });
 
     aplicarTema(localStorage.getItem("tema") || "escuro");
 }
@@ -78,56 +73,46 @@ function paciente() {
 }
 
 function iniciarEvento() {
-    document.querySelectorAll(".exames-all").forEach(function (grupo) {
+    if (iniciarEvento.registrado) return;
+
+    iniciarEvento.registrado = true;
+
+    document.addEventListener("change", function (event) {
+        const elemento = event.target;
+
+        const grupoExames = elemento.closest(".exames-all");
+        const grupoPaciente = elemento.closest(".grupo_paciente");
+
+        const grupo = grupoExames || grupoPaciente;
+
+        if (!grupo) return;
+
         const mestre = grupo.querySelector(".selecionar_todos");
-        const exames = grupo.querySelectorAll('input[name="exames"]');
 
         if (!mestre) return;
 
-        mestre.addEventListener("change", function () {
-            exames.forEach(function (exame) {
-                exame.checked = mestre.checked;
-            });
+        const resultados = grupo.querySelectorAll(
+            grupoExames
+                ? 'input[name="exames"]'
+                : 'input[name="resultados"]'
+        );
 
-            grupo.classList.toggle("grupo_selecionado", mestre.checked);
-        });
-
-        exames.forEach(function (exame) {
-            exame.addEventListener("change", function () {
-                const todosMarcados =
-                    exames.length > 0 &&
-                    Array.from(exames).every(exame => exame.checked);
-
-                mestre.checked = todosMarcados;
-                grupo.classList.toggle("grupo_selecionado", todosMarcados);
-            });
-        });
-    });
-
-    document.querySelectorAll(".grupo_paciente").forEach(function (grupo) {
-        const mestre = grupo.querySelector(".selecionar_todos");
-        const resultados = grupo.querySelectorAll('input[name="resultados"]');
-
-        if (!mestre) return;
-
-        mestre.addEventListener("change", function () {
-            resultados.forEach(function (resultado) {
+        if (elemento === mestre) {
+            resultados.forEach(resultado => {
                 resultado.checked = mestre.checked;
             });
+        } else {
+            const todosMarcados =
+                resultados.length > 0 &&
+                Array.from(resultados).every(resultado => resultado.checked);
 
-            grupo.classList.toggle("grupo_selecionado", mestre.checked);
-        });
+            mestre.checked = todosMarcados;
+        }
 
-        resultados.forEach(function (resultado) {
-            resultado.addEventListener("change", function () {
-                const todosMarcados =
-                    resultados.length > 0 &&
-                    Array.from(resultados).every(resultado => resultado.checked);
-
-                mestre.checked = todosMarcados;
-                grupo.classList.toggle("grupo_selecionado", todosMarcados);
-            });
-        });
+        grupo.classList.toggle(
+            "grupo_selecionado",
+            mestre.checked
+        );
     });
 }
 
@@ -147,87 +132,79 @@ function atualizarLinkAtivo() {
 }
 
 function mascaras() {
-    const cpf = document.querySelector(".cpf");
+    if (!mascaras.registrado) {
+        mascaras.registrado = true;
 
-    if (cpf) {
-        cpf.addEventListener("input", function (e) {
-            let v = e.target.value.replace(/\D/g, "");
+        document.addEventListener("input", function (event) {
+            const elemento = event.target;
 
-            v = v.replace(/^(\d{3})(\d)/, "$1.$2");
-            v = v.replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3");
-            v = v.replace(/\.(\d{3})(\d)/, ".$1-$2");
+            if (elemento.matches(".cpf")) {
+                let v = elemento.value.replace(/\D/g, "").slice(0, 11);
 
-            e.target.value = v.slice(0, 14);
-        });
-    }
+                v = v.replace(/^(\d{3})(\d)/, "$1.$2");
+                v = v.replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3");
+                v = v.replace(/\.(\d{3})(\d)/, ".$1-$2");
 
-    const cns = document.querySelector(".cns");
-
-    if (cns) {
-        cns.addEventListener("input", function (e) {
-            let v = e.target.value.replace(/\D/g, "").slice(0, 15);
-
-            v = v.replace(/(\d{3})(\d)/, "$1 $2");
-            v = v.replace(/(\d{3}) (\d{4})(\d)/, "$1 $2 $3");
-            v = v.replace(/(\d{3}) (\d{4}) (\d{4})(\d)/, "$1 $2 $3 $4");
-
-            e.target.value = v;
-        });
-    }
-
-    const telefone = document.querySelector(".telefone");
-
-    if (telefone) {
-        telefone.addEventListener("input", function (e) {
-            let v = e.target.value.replace(/\D/g, "").slice(0, 11);
-
-            if (v.length <= 2) {
-                v = "(" + v;
-            } else if (v.length <= 7) {
-                v = "(" + v.slice(0, 2) + ") " + v.slice(2);
-            } else {
-                v = "(" + v.slice(0, 2) + ") " + v.slice(2, 7) + "-" + v.slice(7);
+                elemento.value = v;
             }
 
-            e.target.value = v;
+            if (elemento.matches(".cns")) {
+                let v = elemento.value.replace(/\D/g, "").slice(0, 15);
+
+                v = v.replace(/(\d{3})(\d)/, "$1 $2");
+                v = v.replace(/(\d{3}) (\d{4})(\d)/, "$1 $2 $3");
+                v = v.replace(/(\d{3}) (\d{4}) (\d{4})(\d)/, "$1 $2 $3 $4");
+
+                elemento.value = v;
+            }
+
+            if (elemento.matches(".telefone")) {
+                let v = elemento.value.replace(/\D/g, "").slice(0, 11);
+
+                if (v.length <= 2) {
+                    v = "(" + v;
+                } else if (v.length <= 7) {
+                    v = "(" + v.slice(0, 2) + ") " + v.slice(2);
+                } else {
+                    v = "(" + v.slice(0, 2) + ") " + v.slice(2, 7) + "-" + v.slice(7);
+                }
+
+                elemento.value = v;
+            }
         });
     }
 
-    document.querySelectorAll(".cpf").forEach(elemento => {
+    document.querySelectorAll(".cpf, .cns, .telefone").forEach(elemento => {
+        if (elemento.tagName === "INPUT") return;
+
         let v = elemento.textContent.replace(/\D/g, "");
 
-        if (v.length === 11) {
+        if (elemento.matches(".cpf") && v.length === 11) {
             elemento.textContent = v.replace(
                 /(\d{3})(\d{3})(\d{3})(\d{2})/,
                 "$1.$2.$3-$4"
             );
         }
-    });
 
-    document.querySelectorAll(".cns").forEach(elemento => {
-        let v = elemento.textContent.replace(/\D/g, "");
-
-        if (v.length === 15) {
+        if (elemento.matches(".cns") && v.length === 15) {
             elemento.textContent = v.replace(
                 /(\d{3})(\d{4})(\d{4})(\d{4})/,
                 "$1 $2 $3 $4"
             );
         }
-    });
 
-    document.querySelectorAll(".telefone").forEach(elemento => {
-        let v = elemento.textContent.replace(/\D/g, "");
-
-        if (v.length === 11) {
-            elemento.textContent = v.replace(
-                /(\d{2})(\d{5})(\d{4})/,
-                "($1) $2-$3"
-            );
-        } else if (v.length === 10) {
-            elemento.textContent = v.replace(
-                /(\d{2})(\d{4})(\d{4})/,
-                "($1) $2-$3"
-            );
+        if (elemento.matches(".telefone")) {
+            if (v.length === 11) {
+                elemento.textContent = v.replace(
+                    /(\d{2})(\d{5})(\d{4})/,
+                    "($1) $2-$3"
+                );
+            } else if (v.length === 10) {
+                elemento.textContent = v.replace(
+                    /(\d{2})(\d{4})(\d{4})/,
+                    "($1) $2-$3"
+                );
+            }
         }
     });
 }
@@ -238,9 +215,12 @@ function iniciarEventos() {
     mascaras();
 }
 
+let acaoPendente = null;
+let formularioLiberado = null;
+
 function actions() {
     document.addEventListener("click", function (event) {
-        const olhoSenha = event.target.closest("#olhoSenha");
+        const olhoSenha = event.target.closest?.("#olhoSenha");
 
         if (olhoSenha) {
             const senha = document.getElementById("senha");
@@ -257,37 +237,48 @@ function actions() {
                 }
             }
         }
+
+        const link = event.target.closest?.("a[data-confirm]");
+
+        if (link) {
+            event.preventDefault();
+
+            acaoPendente = function () {
+                window.location.href = link.href;
+            };
+
+            abrirConfirmacao(link);
+        }
+
+        const botaoConfirmar = event.target.closest?.("#confirmarAcao");
+
+        if (botaoConfirmar && acaoPendente) {
+            const executar = acaoPendente;
+            acaoPendente = null;
+
+            const elementoModal = document.getElementById("modalConfirmacao");
+
+            if (elementoModal && window.bootstrap) {
+                bootstrap.Modal.getOrCreateInstance(elementoModal).hide();
+            }
+
+            executar();
+        }
     });
-
-    const elementoModal = document.getElementById("modalConfirmacao");
-
-    if (!elementoModal || !window.bootstrap) {
-        return;
-    }
-
-    const modal = bootstrap.Modal.getOrCreateInstance(elementoModal);
-    const mensagem = document.getElementById("mensagemConfirmacao");
-    const titulo = document.getElementById("tituloConfirmacao");
-    const botaoConfirmar = document.getElementById("confirmarAcao");
-
-    if (!mensagem || !titulo || !botaoConfirmar) {
-        return;
-    }
-
-    let acaoPendente = null;
-    let formularioLiberado = null;
 
     document.addEventListener("submit", function (event) {
         const formulario = event.target;
 
-        if (!formulario.matches("form[data-confirm]")) {
-            return;
-        }
+        if (!formulario.matches("form[data-confirm]")) return;
 
         if (formularioLiberado === formulario) {
             formularioLiberado = null;
             return;
         }
+
+        const elementoModal = document.getElementById("modalConfirmacao");
+
+        if (!elementoModal || !window.bootstrap) return;
 
         event.preventDefault();
 
@@ -303,62 +294,58 @@ function actions() {
             }
         };
 
-        titulo.textContent = formulario.dataset.confirmTitle || "Confirmar ação";
-        mensagem.textContent = formulario.dataset.confirm;
-        botaoConfirmar.textContent = formulario.dataset.confirmButton || "Confirmar";
-
-        modal.show();
-    });
-
-    document.addEventListener("click", function (event) {
-        const link = event.target.closest("a[data-confirm]");
-
-        if (!link) {
-            return;
-        }
-
-        event.preventDefault();
-
-        const destino = link.href;
-
-        acaoPendente = function () {
-            window.location.href = destino;
-        };
-
-        titulo.textContent = link.dataset.confirmTitle || "Confirmar ação";
-        mensagem.textContent = link.dataset.confirm;
-        botaoConfirmar.textContent = link.dataset.confirmButton || "Confirmar";
-
-        modal.show();
-    });
-
-    botaoConfirmar.addEventListener("click", function () {
-        if (!acaoPendente) {
-            return;
-        }
-
-        const executar = acaoPendente;
-        acaoPendente = null;
-        modal.hide();
-        executar();
-    });
-
-    elementoModal.addEventListener("hidden.bs.modal", function () {
-        acaoPendente = null;
+        abrirConfirmacao(formulario);
     });
 }
 
+function abrirConfirmacao(elemento) {
+    const elementoModal = document.getElementById("modalConfirmacao");
+
+    if (!elementoModal || !window.bootstrap) return;
+
+    const mensagem = elementoModal.querySelector("#mensagemConfirmacao");
+    const titulo = elementoModal.querySelector("#tituloConfirmacao");
+    const botaoConfirmar = elementoModal.querySelector("#confirmarAcao");
+
+    if (!mensagem || !titulo || !botaoConfirmar) return;
+
+    titulo.textContent = elemento.dataset.confirmTitle || "Confirmar ação";
+    mensagem.textContent = elemento.dataset.confirm;
+    botaoConfirmar.textContent = elemento.dataset.confirmButton || "Confirmar";
+
+    bootstrap.Modal.getOrCreateInstance(elementoModal).show();
+}
+
+let atualizando = false;
+
 function atualizarConteudo() {
+    if (window.location.pathname !== "/") return;
+    if (atualizando) return;
+
     const elementoConteudo = document.querySelector(".content-base");
     const elementoConfig = document.querySelector(".config");
 
-    if (
-        document.activeElement.closest?.(".content-base, .config")
-    ) {
-        return;
+    if (!elementoConteudo && !elementoConfig) return;
+
+    function usuarioInteragindo() {
+        const ativo = document.activeElement;
+
+        return (
+            ativo?.closest?.(".content-base, .config") ||
+            false
+        );
     }
 
-    fetch(window.location.href, { cache: "no-store" })
+    if (usuarioInteragindo()) return;
+
+    atualizando = true;
+
+    fetch(window.location.href, {
+        cache: "no-store",
+        headers: {
+            "X-Requested-With": "XMLHttpRequest"
+        }
+    })
         .then(response => {
             if (!response.ok) {
                 throw new Error("Erro ao atualizar a página");
@@ -367,28 +354,41 @@ function atualizarConteudo() {
             return response.text();
         })
         .then(html => {
+            if (usuarioInteragindo()) return;
+
             const documento = new DOMParser().parseFromString(html, "text/html");
 
-            if (elementoConteudo) {
-                const novoConteudo = documento.querySelector(".content-base");
+            const novoConteudo = documento.querySelector(".content-base");
+            const novaConfig = documento.querySelector(".config");
 
-                if (novoConteudo) {
-                    elementoConteudo.innerHTML = novoConteudo.innerHTML;
-                }
+            if (elementoConteudo && novoConteudo) {
+                elementoConteudo.replaceChildren(
+                    ...Array.from(novoConteudo.childNodes).map(node =>
+                        document.importNode(node, true)
+                    )
+                );
             }
 
-            if (elementoConfig) {
-                const novaConfig = documento.querySelector(".config");
-
-                if (novaConfig) {
-                    elementoConfig.innerHTML = novaConfig.innerHTML;
-                }
+            if (
+                elementoConfig &&
+                novaConfig &&
+                !elementoConteudo?.contains(elementoConfig)
+            ) {
+                elementoConfig.replaceChildren(
+                    ...Array.from(novaConfig.childNodes).map(node =>
+                        document.importNode(node, true)
+                    )
+                );
             }
 
             iniciarEventos();
             atualizarLinkAtivo();
+            atualizarBotoesTema();
         })
-        .catch(erro => console.error(erro));
+        .catch(erro => console.error(erro))
+        .finally(() => {
+            atualizando = false;
+        });
 }
 
 document.addEventListener("DOMContentLoaded", function () {

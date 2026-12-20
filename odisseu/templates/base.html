@@ -18,20 +18,13 @@
 <body>
     {% if request.user.is_authenticated %}
         <section class="container-fluid base">
-            <nav class="container-fluid">
-                <section class="row g-2">
-                    <div class="col-md-3 navegacao d-none d-md-block position-relative" style="min-height: 100vh;">
-                        <ul>
-                            <img class="navbar-brand" src="{% static 'odisseu/imgs/odisseu-logo.png' %}">
-
-                            <li class="nav-item mb-3 mt-3">
-                                <a class="botao-inicio" href="{% url 'index' %}">
-                                    <span class="bi bi-house-door-fill"></span> Início
-                                </a>
-                            </li>
+                <section class="row">
+                    <div class="col navegacao" style="min-height: 100vh;">
+                        <!-- <ul> -->
+                            <a href="{% url 'index' %}"><img class="navbar-brand"  src="{% static 'odisseu/imgs/odisseu-logo.png' %}"></a>
 
                             {% if user|can:'agendar_exame' or user|can:'cadastrar_paciente' or user|can:'cadastrar_usuario' or user|can:'visualizar_pacientes' %}
-                            <h6>Recepção</h6>
+                            <h6 class="mt-5">Recepção</h6>
                             {% endif %}
 
                             <div class="container-fluid mb-2">
@@ -114,30 +107,32 @@
                             </div>
                             {% endif %}
 
-                            <section class="position-absolute bottom-0 ticky-lg-bottom mb-5">
-                                <h6>Configuração</h6>
+                            <section class="container-fluid">
+                                <nav>
+                                    <h6>Configuração</h6>
 
-                                <div class="container-fluid">
-                                    <li class="nav-item">
-                                        <a class="nav-link text-tema" href="{% url 'configuracao' %}">
-                                            <span class="bi bi-gear"></span> Configuração
-                                        </a>
-                                    </li>
+                                    <div class="container-fluid">
+                                        <li class="nav-item">
+                                            <a class="nav-link text-tema" href="{% url 'configuracao' %}">
+                                                <span class="bi bi-gear"></span> Configuração
+                                            </a>
+                                        </li>
 
-                                    <li class="nav-item">
-                                        <a class="nav-link text-tema" href="{% url 'ajuda' %}">
-                                            <i class="bi bi-question-circle"></i>
-                                            Ajuda
-                                        </a>
-                                    </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link text-tema" href="{% url 'ajuda' %}">
+                                                <i class="bi bi-question-circle"></i>
+                                                Ajuda
+                                            </a>
+                                        </li>
 
-                                    <form method="post" action="{% url 'logout' %}">
-                                        {% csrf_token %}
-                                        <button type="submit" class="btn p-0 text-danger">
-                                            <span class="bi bi-box-arrow-left"></span> Sair
-                                        </button>
-                                    </form>
-                                </div>
+                                        <form method="post" action="{% url 'logout' %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn p-0 text-danger">
+                                                <span class="bi bi-box-arrow-left"></span> Sair
+                                            </button>
+                                        </form>
+                                    </div>
+                                </nav>
                             </section>
                         </ul>
                     </div>
@@ -237,7 +232,6 @@
                         </div>
                     </div>
                 </section>  
-            </nav>
         </section>
     {% else %}
         {% block help %}{% endblock help %}

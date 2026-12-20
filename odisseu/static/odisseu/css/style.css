@@ -90,27 +90,20 @@ body{
 }
 
 .navegacao{
-    border-right: 2px solid var(--verde-claro);
+    background-color: var(--branco);
+    border-radius: 0px 1rem 0px 0px;
+    box-shadow: 0.1px 4px 25px gray;
     align-items: flex-start;
 } 
 
-.botao-inicio{
-    padding: 5px 167px 5px 15px; 
-    border-radius: 2px;
-    color: var(--branco);
-    background-color: var(--verde-claro);
-    text-decoration: none;
-}
-
-.navegacao .nav-link,
-.navegacao .botao-inicio {
+.navegacao .nav-link {
     border-radius: 5px;
     white-space: nowrap;
 }
 
-.navegacao a.active {
-    background-color: var(--verde-claro);
-    color: var(--branco);
+.navegacao .nav-link.active {
+    border-right:  2px solid var(--verde);
+    background-color: var(--verde-clarinho);
 }
 
 .navegacao .nav-link:hover {
