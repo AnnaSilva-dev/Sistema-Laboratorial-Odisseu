@@ -71,16 +71,15 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-if os.getenv("DB_ENGINE") == "mysql":  # MariaDB
+if os.getenv("DB_ENGINE") == "postgresql":  # PostgreSQL
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.mysql",
-            "OPTIONS": {"sql_mode": "traditional"},
+            "ENGINE": "django.db.backends.postgresql",
             "NAME": os.getenv("DB_NAME"),
             "USER": os.getenv("DB_USER"),
             "PASSWORD": os.getenv("DB_PASSWORD"),
-            "HOST": "localhost",
-            "PORT": "3306",
+            "HOST": "db",
+            "PORT": "5432",
         }
     }
 else:  # SQLite
@@ -90,7 +89,6 @@ else:  # SQLite
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
-
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
