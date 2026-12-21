@@ -1,143 +1,148 @@
-{% extends "base.html" %} 
-{% load static %} 
-{% block title %}{{ block.super }}{% endblock %} 
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ block.super }}{% endblock %}
+
 {% block index %}
 <div class="row p-3 top">
     <section class="col-10 col-md-10 right-0">
-        <h4>
-            <button id="btn-tema" type="button" class="btn btn-outline-success">
+        <h4 class="d-flex align-items-center gap-3">
+            <button id="btn-tema" type="button" class="btn fundo-tema">
                 <i class="bi bi-moon"></i>
             </button>
-            Bom dia, {{ request.user.username }}! 
+            Bom dia, {{ request.user.username }}!
         </h4>
         <h5>{% now "l, j \d\e F \d\e Y" %}</h5>
     </section>
 </div>
 {% endblock %}
-{% block content %} 
-    <nav class="container-fluid"> 
-        <div class="row g-3">   
-            <nav class="col-md-4 col-xl-4"> 
-                <div class="card index"> 
-                    <div class="card-body fundo-content rounded-3"> 
-                        <a href="{% url 'rotina' %}"> 
-                            <nav class="row"> 
-                                <div class="col-md-12 col-lg-4 p-2 g-3"> 
-                                    <img class="shadow-lg border border-3 rounded-circle border-success" src="{% static 'odisseu/imgs/logo.png' %}" style="width:100%;"> 
-                                </div> 
-                                <div class="col-md-12 col-lg-8 mt-3"> 
-                                    <h6 class="card-title text-tema"> 
-                                        Pacientes hoje
-                                    </h6> 
-                                    <h1 class="card-text text-tema fw-bold">{{ pacientes_agendados }}</h1> 
-                                </div> 
-                            </nav> 
-                        </a> 
-                    </div> 
+
+{% block content %}
+<main class="container-fluid py-3" id="index">
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+
+        <div class="col">
+            <a href="{% url 'rotina' %}" class="d-block h-100 text-decoration-none">
+                <div class="relatorio-indicador h-100">
+                    <div>
+                        <p>Pacientes cadastrados</p>
+                        <h3>{{ pacientes_agendados }}</h3>
+                        <span>Total registrado no sistema</span>
+                    </div>
+                    <i class="bi bi-people"></i>
                 </div>
-            </nav> 
-               
-            <nav class="col-md-4 col-xl-4">      
-                <div class="card index"> 
-                    <div class="card-body fundo-content rounded-3 text-tema"> 
-                        <a href="{% url 'resultados' %}"> 
-                            <nav class="row"> 
-                                <div class="col-md-12 col-lg-4 p-2 g-3"> 
-                                    <img class="shadow-lg border border-3 rounded-circle border-warning" src="{% static 'odisseu/imgs/logo1.png' %}" style="width:100%;"> 
-                                </div> 
-                                <div class="col-md-12 col-lg-8 mt-3"> 
-                                    <h6 class="card-title text-tema"> 
-                                        Resultados pendentes
-                                    </h6> 
-                                    <h1 class="card-text text-tema fw-bold">{{ resultados_pendentes }}</h1> 
-                                </div> 
-                            </nav> 
-                        </a> 
-                    </div> 
+            </a>
+        </div>
+
+        <div class="col">
+            <a href="{% url 'rotina' %}" class="d-block h-100 text-decoration-none">
+                <div class="relatorio-indicador h-100">
+                    <div>
+                        <p>Tipos de exames</p>
+                        <h3>{{ exames_pendentes }}</h3>
+                        <span>Exames cadastrados</span>
+                    </div>
+                    <i class="bi bi-clipboard2-check"></i>
                 </div>
-            </nav> 
- 
-            <nav class="col-md-4 col-xl-4"> 
-                <div class="card index"> 
-                    <div class="card-body fundo-content rounded-3 "> 
-                        <a href="{% url 'rotina' %}"> 
-                            <nav class="row"> 
-                                <div class="col-md-12 col-lg-4 p-2 g-3"> 
-                                    <img class="shadow-lg border border-3 rounded-circle border-primary" src="{% static 'odisseu/imgs/logo3.png' %}" style="width:100%;"> 
-                                </div> 
-                                <div class="col-md-12 col-lg-8 mt-3"> 
-                                    <h6 class="card-title text-tema"> 
-                                        Tipos de exames
-                                    </h6> 
-                                    <h1 class="card-text text-tema fw-bold">{{ exames_pendentes }}</h1> 
-                                </div> 
-                            </nav> 
-                        </a> 
-                    </div> 
+            </a>
+        </div>
+
+        <div class="col">
+            <a href="{% url 'resultados' %}" class="d-block h-100 text-decoration-none">
+                <div class="relatorio-indicador h-100">
+                    <div>
+                        <p>Aguardando liberação</p>
+                        <h3>{{ resultados_pendentes }}</h3>
+                        <span>Resultados não liberados</span>
+                    </div>
+                    <i class="bi bi-clock-history"></i>
                 </div>
-            </nav> 
-        </div> 
- 
-        <div class="row g-3 mt-4"> 
-            <section class="col-md-12 col-xl-8 rounded-3 fundo-content"> 
-                <div class="p-5 rounded-3"> 
-                    <h4><span class="bi bi-bar-chart-line-fill"></span>  Desempenho do mês</h4> 
-                    <nav class="rounded-3 p-4 btn" id="destaque" href="{% url 'relatorios' %}"> 
-                        <h5> 
-                            Total de exames realizados 
-                        </h5> 
-                        <div class="p-2"> 
-                            <h1 class="fw-bold" style="font-size: 4rem;"> 
-                                {{ exames_mes }}<i class="bi bi-check2-square" style="font-size: 2rem ;"></i> 
-                            </h1> 
- 
-                            <p> 
-                                {% if variacao > 0 %} 
-                                    <h6>+{{ variacao|floatformat:0 }}% em relação ao mês anterior <i class="bi bi-arrow-up-right"></i></h6> 
-                                {% elif variacao == 0 %} 
-                                    <h6>Sem variação em relação ao mês anterior</h6> 
-                                {% else %} 
-                                    <h6>{{ variacao|floatformat:0 }}% em relação ao mês anterior <i class="bi bi-arrow-down-right"></i></h6> 
-                                {% endif %} 
-                            </p> 
-                        </div> 
-                         
-                    </nav> 
-                </div> 
-            </section> 
- 
-            <nav class="col-md-12 col-xl-4"> 
-                <div class="fundo-content p-4 rounded-3" style="height: 100%;"> 
-                    <h6 class="fw-bold">Ações rápidas</h6> 
-                    <div class="p-3"> 
-                        <a id="destaque" class="btn btn-light fw-bold" href="{% url 'cadastrar_paciente' %}" style="width: 100%;"> 
-                            <i class="bi bi-person-plus-fill" style="font-size: 1.5rem;"></i> 
-                            Novo paciente 
-                            <i class="bi bi-caret-right-fill"></i> 
-                        </a> 
-                        <a id="destaque" class="btn  btn-light fw-bold mt-2" href="{% url 'agendar_exame' %}" style="width: 100%;"> 
-                            <i class="bi bi-calendar3" style="font-size: 1.5rem;"></i> 
-                            Agendar exames 
-                            <i class="bi bi-caret-right-fill text-end"></i> 
- 
-                        </a> 
-                        <a id="destaque" class="btn btn-light fw-bold mt-2" href="{% url 'resultados' %}" style="width: 100%;"> 
-                            <i class="bi bi-flask-fill" style="font-size: 1.5rem;"></i> 
-                            Digitar resultados 
-                            <i class="bi bi-caret-right-fill"></i> 
-                        </a> 
- 
-                        <a class="btn btn-light fw-bold mt-2" style="width: 100%;"  
-                            href="{% url 'rotina_impressao' %}?data={{ data|date:'Y-m-d' }}"
-                            id="destaque"> 
- 
-                            <i class="bi bi-printer-fill" style="font-size: 1.5rem;"></i> 
-                            Imprimir rotina 
-                            <i class="bi bi-caret-right-fill"></i> 
-                        </a> 
-                    </div> 
-                </div> 
-            </nav> 
-        </div> 
-    </nav> 
+            </a>
+        </div>
+
+    </div>
+
+    <div class="row g-3 mt-3 align-items-stretch">
+
+        <section class="col-12 col-xl-8">
+            <a href="{% url 'relatorios' %}" class="d-block h-100 text-decoration-none">
+                <div class="relatorio-grafico h-100">
+
+                    <h5 class="d-flex align-items-center gap-2">
+                        <i class="bi bi-bar-chart-line-fill"></i>
+                        Desempenho do mês
+                    </h5>
+
+                    <p>Total de exames realizados</p>
+
+                    <div class="fundo-tema rounded-3 p-4">
+                        <div class="d-flex align-items-center gap-3 flex-wrap">
+                            <h1 class="fw-bold mb-0" style="font-size: 4rem;">
+                                {{ exames_mes }}
+                            </h1>
+                            <i class="bi bi-check2-square fs-2"></i>
+                        </div>
+
+                        <div class="mt-4">
+                            {% if variacao > 0 %}
+                                <span style="color: var(--sucesso);">
+                                    <i class="bi bi-arrow-up-right"></i>
+                                    +{{ variacao|floatformat:0 }}% em relação ao mês anterior
+                                </span>
+                            {% elif variacao == 0 %}
+                                <span style="color: var(--texto-secundario);">
+                                    Sem variação em relação ao mês anterior
+                                </span>
+                            {% else %}
+                                <span style="color: var(--erro);">
+                                    <i class="bi bi-arrow-down-right"></i>
+                                    {{ variacao|floatformat:0 }}% em relação ao mês anterior
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </div>
+            </a>
+        </section>
+
+        <section class="col-12 col-xl-4">
+            <div class="relatorio-grafico h-100">
+
+                <h5 class="fw-bold">Ações rápidas</h5>
+                <p>Acesse as principais funções do sistema</p>
+
+                <div class="d-flex flex-column gap-2 mt-4">
+
+                    <a href="{% url 'cadastrar_paciente' %}" class="fundo-tema rounded-3 p-3 d-flex align-items-center gap-3 text-decoration-none">
+                        <i class="bi bi-person-plus-fill fs-4 text-tema"></i>
+                        <span class="text-tema fw-semibold">Novo paciente</span>
+                        <i class="bi bi-chevron-right ms-auto text-tema"></i>
+                    </a>
+
+                    <a href="{% url 'agendar_exame' %}" class="fundo-tema rounded-3 p-3 d-flex align-items-center gap-3 text-decoration-none">
+                        <i class="bi bi-calendar3 fs-4 text-tema"></i>
+                        <span class="text-tema fw-semibold">Agendar exames</span>
+                        <i class="bi bi-chevron-right ms-auto text-tema"></i>
+                    </a>
+
+                    <a href="{% url 'resultados' %}" class="fundo-tema rounded-3 p-3 d-flex align-items-center gap-3 text-decoration-none">
+                        <i class="bi bi-flask-fill fs-4 text-tema"></i>
+                        <span class="text-tema fw-semibold">Digitar resultados</span>
+                        <i class="bi bi-chevron-right ms-auto text-tema"></i>
+                    </a>
+
+                    <a href="{% url 'rotina_impressao' %}?data={{ data|date:'Y-m-d' }}" class="fundo-tema rounded-3 p-3 d-flex align-items-center gap-3 text-decoration-none">
+                        <i class="bi bi-printer-fill fs-4 text-tema"></i>
+                        <span class="text-tema fw-semibold">Imprimir rotina</span>
+                        <i class="bi bi-chevron-right ms-auto text-tema"></i>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>
 {% endblock %}
