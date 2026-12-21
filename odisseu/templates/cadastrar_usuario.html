@@ -39,7 +39,7 @@
                     {% load widget_tweaks %}
                     <div class="mb-3 form_icon">
                         <i class="bi bi-person"></i>
-                        {% render_field form.username class="form-control rounded-4 shadow-lg" placeholder="Digite seu usuario" %}
+                        {% render_field form.username class="form-control   shadow-lg" placeholder="Digite seu usuario" %}
                     </div>
 
                     {{ form.username.errors }}
@@ -54,7 +54,7 @@
 
                     <div class="mb-3 form_icon">
                         <i class="bi bi-person"></i>
-                        {% render_field form.first_name class="form-control rounded-4 shadow-lg" placeholder="Digite seu primeiro nome" %}
+                        {% render_field form.first_name class="form-control   shadow-lg" placeholder="Digite seu primeiro nome" %}
                     </div>
                     {{ form.first_name.errors }}
                 </div>
@@ -65,7 +65,7 @@
                     </label>
                     <div class="mb-3 form_icon">
                         <i class="bi bi-person"></i>
-                        {% render_field form.last_name class="form-control rounded-4 shadow-lg" placeholder="Digite seu segundo nome" %}
+                        {% render_field form.last_name class="form-control   shadow-lg" placeholder="Digite seu segundo nome" %}
                     </div>
                     {{ form.last_name.errors }}
                 </div>
@@ -80,7 +80,7 @@
 
                     <div class="mb-3 form_icon">
                         <i class="bi bi-envelope"></i>
-                        {% render_field form.email class="form-control rounded-4 shadow-lg" placeholder="exemplo@email.com" %}
+                        {% render_field form.email class="form-control   shadow-lg" placeholder="exemplo@email.com" %}
                     </div>
 
                     {{ form.email.errors }}
@@ -92,7 +92,7 @@
                     </label>
 
                     <div class="mb-3">
-                        {% render_field form.perfil class="form-control rounded-4 shadow-lg"%}
+                        {% render_field form.perfil class="form-control   shadow-lg"%}
                     </div>
 
                     {{ form.perfil.errors }}
@@ -109,7 +109,7 @@
                         <i class="bi bi-lock"></i>
                         <span class="fa-solid fa-eye position-absolute" id="olhoSenha"></span>
 
-                        {% render_field form.password1 class="form-control rounded-4 shadow-lg" id="senha"%}
+                        {% render_field form.password1 class="form-control   shadow-lg" id="senha"%}
                     </div>
 
 
@@ -124,7 +124,7 @@
                     <div class="mb-3 form_icon">
                         <i class="bi bi-lock"></i>
                         <span class="fa-solid fa-eye position-absolute" id="olhoSenha"></span>
-                        {% render_field form.password2 class="form-control rounded-4 shadow-lg" id="senha"%}
+                        {% render_field form.password2 class="form-control   shadow-lg" id="senha"%}
                     </div>
                     {{ form.password2.errors }}
 

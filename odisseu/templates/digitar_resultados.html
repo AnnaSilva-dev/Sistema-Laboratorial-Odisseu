@@ -79,7 +79,7 @@
                                 <div>
                                     <label><strong>{{ parametro.nome }}</strong></label>
                                     <input type="text" name="{{ parametro.nome }}" required
-                                        class="form-control rounded-4 shadow-lg">
+                                        class="form-control   shadow-lg">
 
                                         {{ parametro.unidade }}
                                     <small>Valor de referência: {{ parametro.referencia }}</small>
@@ -94,7 +94,7 @@
                         <br>
                         {% load widget_tweaks %}
                         <div class="mb-3">
-                            {% render_field form.observacao class="form-control rounded-4 shadow-lg" placeholder="Observações sobre o resultado..." %}
+                            {% render_field form.observacao class="form-control   shadow-lg" placeholder="Observações sobre o resultado..." %}
                         </div>
                     </div>
 

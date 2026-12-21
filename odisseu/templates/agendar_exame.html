@@ -96,7 +96,7 @@
             + Cadastrar novo paciente
         </a>
     </p>
-<section class="rounded-4 p-4 card-conteudo">
+<section class="  p-4 card-conteudo">
     <form method="POST" data-confirm="Deseja realmente agendar esse exame?"
                     data-confirm-title="Agendamento de exame"
                     data-confirm-button="Cadastrar exame"
@@ -109,7 +109,7 @@
                 </label>
                 {% load widget_tweaks %}
                 <div class="mb-3">
-                    {% render_field form.paciente class="form-control rounded-4 shadow-lg" id="paciente" %} 
+                    {% render_field form.paciente class="form-control shadow-lg" id="paciente" %} 
                 </div>
                 {{ form.paciente.errors }}
             </div>
@@ -142,7 +142,7 @@
                     <strong>Data:</strong>
                 </p>
                 <div class="mb-3">
-                    {% render_field form.data class="form-control rounded-4 shadow-lg"  %} 
+                    {% render_field form.data class="form-control shadow-lg"  %} 
                 </div>
                 {{ form.data.errors }}
             </div>
@@ -151,7 +151,7 @@
                     <strong>Solicitante:</strong>
                 </p>
                 <div class="mb-3">
-                    {% render_field form.solicitante class="form-control rounded-4 shadow-lg"  %} 
+                    {% render_field form.solicitante class="form-control   shadow-lg"  %} 
                 </div>
                 {{ form.solitante.errors }}
             </div>

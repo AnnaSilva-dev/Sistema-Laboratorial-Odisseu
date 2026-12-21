@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ block.super }} - Cadastrar Usuário{% endblock %}
 {% block content %}
-    <h1 id="titulo">Relatórios</h1>
+<div class="nao-imprimir">
+   <h1 id="titulo">Relatórios</h1>
     <p id="subtitulo">
         Aqui você verá relatorios dos seus documentos do balacobaco
     </p>
@@ -15,10 +16,115 @@
         </a>
     </p>
 
+</div>
 <style>
-    @media print {
-        .nao-imprimir { display: none !important; }
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
     }
+
+    html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+    }
+
+    /* Remove elementos desnecessários */
+    .nao-imprimir,
+    .navegacao,
+    #titulo,
+    #subtitulo,
+    .relatorios-dashboard {
+        display: none !important;
+    }
+
+        /* Remove bordas dos containers */
+    .card-conteudo,
+    #relatorio-impressao,
+    #relatorio-impressao .table-responsive {
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    #relatorio-impressao table,
+    #relatorio-impressao thead,
+    #relatorio-impressao tbody,
+    #relatorio-impressao tr,
+    #relatorio-impressao th,
+    #relatorio-impressao td,
+    #relatorio-impressao .table > :not(caption) > * > * {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .base,
+    #layoutPrincipal,
+    .conteudo-principal,
+    .content-base {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Relatório */
+    #relatorio-impressao {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: white !important;
+        color: black !important;
+    }
+
+    #relatorio-impressao h2 {
+        font-size: 20px;
+    }
+
+    #relatorio-impressao h3 {
+        font-size: 16px;
+        break-after: avoid;
+    }
+
+    /* Tabela */
+    #relatorio-impressao .table-responsive {
+        overflow: visible !important;
+    }
+
+    #relatorio-impressao table {
+        width: 100% !important;
+        font-size: 11px;
+        border-collapse: collapse !important;
+    }
+
+    #relatorio-impressao th,
+    #relatorio-impressao td {
+        color: black !important;
+        border: 1px solid #ccc !important;
+        padding: 8px !important;
+    }
+
+    #relatorio-impressao thead {
+        display: table-header-group;
+    }
+
+    #relatorio-impressao tr {
+        break-inside: avoid;
+    }
+
+}
 </style>
 
 
@@ -32,28 +138,30 @@
     {% endif %}
 </div>
 
-<section class="container-fluid mb-0 text-tema rounded-4 p-4 nao-imprimir card-conteudo">
-    <form method="GET" action="{% url 'relatorios' %}">
-        <div class="row align-items-end g-3">
-            <div class="col-md-4">
-                <label for="data_inicio">Data inicial</label>
-                <input class="form-control" type="date" id="data_inicio"
-                       name="data_inicio" value="{{ inicio_form }}" required>
+<section class="container-fluid mb-0 text-tema rounded-4 p-4 card-conteudo">
+    <div class='nao-imprimir'>
+        <form method="GET" action="{% url 'relatorios' %}">
+            <div class="row align-items-end g-3">
+                <div class="col-md-4">
+                    <label for="data_inicio">Data inicial</label>
+                    <input class="form-control" type="date" id="data_inicio"
+                        name="data_inicio" value="{{ inicio_form }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="data_fim">Data final</label>
+                    <input class="form-control" type="date" id="data_fim"
+                        name="data_fim" value="{{ fim_form }}" required>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-bar-chart"></i> Gerar relatório
+                    </button>
+                </div>
             </div>
-            <div class="col-md-4">
-                <label for="data_fim">Data final</label>
-                <input class="form-control" type="date" id="data_fim"
-                       name="data_fim" value="{{ fim_form }}" required>
-            </div>
-            <div class="col-md-4">
-                <button type="submit" class="btn btn-success">
-                    <i class="bi bi-bar-chart"></i> Gerar relatório
-                </button>
-            </div>
-        </div>
-    </form>
+        </form>
+    </div>
     {% if gerado %}
-        <section class="container text-tema rounded-4 shadow-lg p-4 mt-3" id="destaque">
+        <section class="container text-tema rounded-4 p-4 mt-3" id="relatorio-impressao">
 
             <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                 <div>
@@ -122,6 +230,137 @@
 
         </section>
     {% endif %}
+        <section class="relatorios-dashboard mt-4">
+
+            <h4 class="mb-3">Visão geral do laboratório</h4>
+
+            <div class="row g-3">
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="relatorio-indicador">
+                        <div>
+                            <p>Pacientes cadastrados</p>
+                            <h3>{{ pacientes_cadastrados }}</h3>
+                            <span>Total registrado no sistema</span>
+                        </div>
+                        <i class="bi bi-people"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="relatorio-indicador">
+                        <div>
+                            <p>Agendamentos do mês</p>
+                            <h3>{{ total_agendamentos }}</h3>
+                            <span>Exames agendados</span>
+                        </div>
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="relatorio-indicador">
+                        <div>
+                            <p>Resultados registrados</p>
+                            <h3>{{ resultados_digitados }}</h3>
+                            <span>Resultados cadastrados no mês</span>
+                        </div>
+                        <i class="bi bi-clipboard2-check"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="relatorio-indicador">
+                        <div>
+                            <p>Aguardando liberação</p>
+                            <h3>{{ aguardando_liberacao }}</h3>
+                            <span>Resultados não liberados no mês</span>
+                        </div>
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row g-3 mt-2">
+
+                <!-- Gráfico mensal -->
+                <div class="col-lg-7">
+
+                    <div class="relatorio-grafico h-100">
+
+                        <h5>Agendamentos por mês</h5>
+
+                        <p>Quantidade de exames agendados nos últimos seis meses.</p>
+
+                        <div class="grafico-meses">
+
+                            {% for mes in meses_grafico %}
+
+                            <div class="mes-coluna">
+
+                                <strong>{{ mes.total }}</strong>
+
+                                <div class="mes-area">
+                                    <div
+                                        class="mes-barra"
+                                        style="height: {{ mes.altura }}%;">
+                                    </div>
+                                </div>
+
+                                <span>{{ mes.nome }}</span>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Situação dos exames -->
+                <div class="col-lg-5">
+
+                    <div class="relatorio-grafico h-100">
+
+                        <h5>Situação dos exames</h5>
+
+                        <p>Distribuição dos agendamentos do mês atual.</p>
+
+                        {% for status in status_grafico %}
+
+                        <div class="status-item">
+
+                            <div class="d-flex justify-content-between mb-2">
+
+                                <span>{{ status.nome }}</span>
+
+                                <strong>{{ status.total }}</strong>
+
+                            </div>
+
+                            <div class="status-progresso">
+
+                                <div
+                                    class="status-progresso-preenchido {{ status.classe }}"
+                                    style="width: {{ status.percentual }}%;">
+                                </div>
+
+                            </div>
+
+                            <small>{{ status.percentual }}%</small>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
 </section>
 
 {% endblock content %}

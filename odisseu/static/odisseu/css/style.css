@@ -86,7 +86,66 @@ body{
 
 .navbar-brand{
     /* logo de odisseu (navbar) */
-    width: 15rem;
+    width: 100%;
+}
+
+#layoutPrincipal {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#layoutPrincipal .navegacao {
+    flex: 0 0 300px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+#layoutPrincipal .conteudo-principal {
+    flex: 1 1 0;
+    width: 0;
+    max-width: none;
+    min-width: 0;
+    transition: all 0.3s ease;
+}
+
+/* Sidebar recolhida */
+#layoutPrincipal.sidebar-recolhida .navegacao {
+    flex: 0 0 95px;
+    width: 95px;
+    max-width: 95px;
+}
+
+#layoutPrincipal.sidebar-recolhida .texto-navegacao{
+    display: none;
+}
+
+#layoutPrincipal.sidebar-recolhida .navegacao a {
+    justify-content: center;
+}
+
+/* Botão da setinha */
+.btn-recolher {
+    position: absolute;
+    top: 50vh;
+    left: 300px;
+    transform: translateX(-50%);
+    z-index: 100;
+
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 5px;
+
+    /* background: var(--verde); */
+    /* color: white */
+    cursor: pointer;
+
+    transition: left 0.3s ease;
+}
+
+/* Quando a navbar estiver recolhida */
+#layoutPrincipal.sidebar-recolhida .btn-recolher {
+    left: 95px;
 }
 
 .navegacao{
@@ -151,11 +210,11 @@ form input.nome{
     text-transform: capitalize;
 }
 
-form input.edit-forms{
+/* form input.edit-forms{
     margin: 5px;
     width: 100%;
-    border-radius: 4px;
-}
+    border-radius: 2px;
+} */
 
 .errorlist {
     margin: 5px;
@@ -571,3 +630,172 @@ input[type="checkbox"]:checked::after {
     border-bottom: 2px solid #005541;;
 }
 
+/* Painel de relatórios */
+
+.relatorios-dashboard {
+    margin-bottom: 30px;
+}
+
+.relatorio-indicador {
+    background: var(--branco);
+    color: var(--preto);
+    border-radius: 15px;
+    padding: 22px;
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 85, 65, 0.12);
+}
+
+.relatorio-indicador p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.relatorio-indicador h3 {
+    margin: 10px 0 4px;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.relatorio-indicador span {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.relatorio-indicador i {
+    font-size: 32px;
+    color: var(--verde-claro);
+    margin-left: 10px;
+}
+
+.relatorio-grafico {
+    background: var(--branco);
+    color: var(--preto);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 85, 65, 0.12);
+}
+
+.relatorio-grafico h5 {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.relatorio-grafico > p {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 25px;
+}
+
+.grafico-meses {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 12px;
+    min-height: 220px;
+    padding-top: 10px;
+}
+
+.mes-coluna {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mes-coluna strong {
+    font-size: 13px;
+}
+
+.mes-area {
+    height: 145px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    border-bottom: 1px solid #ccc;
+}
+
+.mes-barra {
+    width: 55%;
+    max-width: 45px;
+    min-height: 0;
+    background: var(--verde-claro);
+    border-radius: 7px 7px 0 0;
+    transition: height 0.3s ease;
+}
+
+.mes-coluna span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Situação dos exames */
+
+.status-item {
+    margin-bottom: 25px;
+}
+
+.status-item > div:first-child {
+    font-size: 14px;
+}
+
+.status-progresso {
+    width: 100%;
+    height: 11px;
+    background: #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.status-progresso-preenchido {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.status-pendente {
+    background: #d6a34a;
+}
+
+.status-aguardando {
+    background: #72BFAE;
+}
+
+.status-liberado {
+    background: #008666;
+}
+
+.status-item small {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* Responsividade */
+
+@media (max-width: 576px) {
+    .relatorio-grafico {
+        padding: 17px;
+    }
+
+    .grafico-meses {
+        gap: 5px;
+    }
+
+    .mes-barra {
+        width: 70%;
+    }
+
+    .relatorio-indicador {
+        min-height: 120px;
+    }
+}

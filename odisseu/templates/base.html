@@ -18,8 +18,9 @@
 <body>
     {% if request.user.is_authenticated %}
         <section class="container-fluid base">
-                <section class="row">
-                    <div class="col navegacao" style="min-height: 100vh;">
+                <section class="row" id="layoutPrincipal">
+                    <div class="navegacao fw-bold" style="min-height: 100vh;">
+                        
                         <!-- <ul> -->
                             <a href="{% url 'index' %}"><img class="navbar-brand"  src="{% static 'odisseu/imgs/odisseu-logo.png' %}"></a>
 
@@ -31,7 +32,8 @@
                                 {% if user|can:'agendar_exame' %}
                                 <li class="nav-item">
                                     <a class="nav-link text-tema" href="{% url 'agendar_exame' %}">
-                                        <span class="bi bi-calendar3 p-2"></span> Agendar exames
+                                        <span data-lucide="calendar-days"></span>
+                                        <span class="texto-navegacao">Agendar exames</span>
                                     </a>
                                 </li>
                                 {% endif %}
@@ -39,7 +41,8 @@
                                 {% if user|can:'cadastrar_paciente' %}
                                 <li class="nav-item">
                                     <a class="nav-link text-tema" href="{% url 'cadastrar_paciente' %}">
-                                        <span class="bi bi-person-plus p-2"></span> Cadastrar pacientes
+                                        <span data-lucide="user-round-plus"></span>
+                                        <span class="texto-navegacao">Cadastrar Pacientes</span>
                                     </a>
                                 </li>
                                 {% endif %}
@@ -47,7 +50,8 @@
                                 {% if user|can:'cadastrar_usuario' %}
                                 <li class="nav-item">
                                     <a class="nav-link text-tema" href="{% url 'usuarios' %}">
-                                        <span class="bi bi-person-gear p-2"></span> Usuários
+                                        <span data-lucide='user-round-cog'></span>
+                                        <span class="texto-navegacao">Usuários</span>
                                     </a>
                                 </li>
                                 {% endif %}
@@ -55,7 +59,8 @@
                                 {% if user|can:'visualizar_pacientes' %}
                                 <li class="nav-item">
                                     <a class="nav-link text-tema" href="{% url 'pacientes' %}">
-                                        <span class="bi bi-people p-2"></span> Pacientes cadastrados
+                                        <span data-lucide="users-round"></span>
+                                        <span class="texto-navegacao">Pacientes</span>
                                     </a>
                                 </li>
                                 {% endif %}
@@ -67,7 +72,8 @@
                             <div class="container-fluid mb-2">
                                 <li class="nav-item">
                                     <a class="nav-link text-tema" href="{% url 'rotina' %}">
-                                        <span class="bi bi-search p-2"></span> Consultar Exames
+                                        <span data-lucide='search'></span>
+                                        <span class="texto-navegacao">Consultar Exames</span>
                                     </a>
                                 </li>
                             </div>
@@ -81,7 +87,8 @@
                                 {% if user|can:'digitar_resultados' %}
                                 <li class="nav-item">
                                     <a class="nav-link text-tema" href="{% url 'resultados' %}">
-                                        <span class="bi bi-clipboard2-plus p-2"></span> Digitar exames
+                                        <span data-lucide='clipboard-list'></span>
+                                        <span class="texto-navegacao">Digitar exames</span>
                                     </a>
                                 </li>
                                 {% endif %}
@@ -89,7 +96,8 @@
                                 {% if user|can:'liberar_resultados' %}
                                 <li class="nav-item">
                                     <a class="nav-link text-tema" href="{% url 'liberar_resultados' %}">
-                                        <span class="bi bi-clipboard2-check p-2"></span> Liberar resultados pendentes
+                                        <span data-lucide='clipboard-check'></span>
+                                        <span class="texto-navegacao">Liberar resultados pendentes</span>
                                     </a>
                                 </li>
                                 {% endif %}
@@ -101,43 +109,44 @@
                             <div class="container-fluid mb-2">
                                 <li class="nav-item">
                                     <a class="nav-link text-tema" href="{% url 'relatorios' %}">
-                                        <span class="bi bi-clipboard2-data p-2"></span> Consultar relatórios
+                                        <span data-lucide='chart-line'></span> 
+                                        <span class="texto-navegacao">Consultar relatórios</span>
                                     </a>
                                 </li>
                             </div>
                             {% endif %}
+                            <h6>Configuração</h6>
 
-                            <section class="container-fluid">
-                                <nav>
-                                    <h6>Configuração</h6>
+                            <div class="container-fluid">
+                                <li class="nav-item">
+                                    <a class="nav-link text-tema" href="{% url 'configuracao' %}">
+                                        <span data-lucide='cog'></span>
+                                        <span class="texto-navegacao">Configuração</span>
+                                    </a>
+                                </li>
 
-                                    <div class="container-fluid">
-                                        <li class="nav-item">
-                                            <a class="nav-link text-tema" href="{% url 'configuracao' %}">
-                                                <span class="bi bi-gear"></span> Configuração
-                                            </a>
-                                        </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-tema" href="{% url 'ajuda' %}">
+                                        <span data-lucide='circle-question-mark'></span>
+                                        <span class="texto-navegacao">Ajuda</span>                                                
+                                    </a>
+                                </li>
 
-                                        <li class="nav-item">
-                                            <a class="nav-link text-tema" href="{% url 'ajuda' %}">
-                                                <i class="bi bi-question-circle"></i>
-                                                Ajuda
-                                            </a>
-                                        </li>
-
-                                        <form method="post" action="{% url 'logout' %}">
-                                            {% csrf_token %}
-                                            <button type="submit" class="btn p-0 text-danger">
-                                                <span class="bi bi-box-arrow-left"></span> Sair
-                                            </button>
-                                        </form>
-                                    </div>
-                                </nav>
-                            </section>
+                                <form method="post" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn p-0 text-danger">
+                                        <span data-lucide='log-out'></span>
+                                        <span class="texto-navegacao">Sair</span>                                                
+                                    </button>
+                                </form>
+                            </div>
                         </ul>
                     </div>
+                    <button type="button" id="btnRecolher" class="btn-recolher">
+                        <i class="bi bi-chevron-left" id="iconeRecolher"></i>
+                    </button>
 
-                    <div class="col-md-9 px-3">
+                    <div class="px-3 conteudo-principal">
                         <!-- <div class="row p-3 top">
                             <section class="col-2 d-md-none">
                                 <button class="navbar-toggler" type="button"
@@ -227,9 +236,12 @@
                             {% block config %}{% endblock config %}
                         </div>
 
-                        <div class="row p-5 content-base">
-                            {% block content %}{% endblock content %}
-                        </div>
+                        <main class="row content-base p-4">
+                            {% block content %}
+                            {% endblock %}
+                        </main>
+                        <!-- <div class="row p-5 content-base">
+                        </div> -->
                     </div>
                 </section>  
         </section>
@@ -263,9 +275,9 @@
         </div>
     </div>
 </div>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="{% static 'odisseu/js/bootstrap.bundle.min.js' %}"></script>
     <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
     <script src="{% static 'odisseu/js/script.js' %}"></script>
-
 </body>
 </html>

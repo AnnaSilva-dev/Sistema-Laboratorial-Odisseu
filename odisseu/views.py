@@ -932,6 +932,119 @@ def relatorios(request):
     if erro:
         messages.error(request, erro)
 
+    hoje = timezone.localdate()
+
+    inicio_mes = hoje.replace(day=1)
+    inicio_proximo_mes = (inicio_mes + timedelta(days=32)).replace(day=1)
+
+    agendamentos_mes = Agendamento.objects.filter(
+        data__gte=inicio_mes,
+        data__lt=inicio_proximo_mes
+    )
+
+    total_agendamentos = agendamentos_mes.count()
+
+    pacientes_cadastrados = Paciente.objects.count()
+
+    resultados_digitados = agendamentos_mes.filter(
+        resultado__isnull=False
+    ).count()
+
+    aguardando_liberacao = agendamentos_mes.filter(
+        resultado__isnull=False,
+        resultado__liberado=False
+    ).count()
+
+    pendentes = agendamentos_mes.filter(
+        resultado__isnull=True
+    ).count()
+
+    liberados = agendamentos_mes.filter(
+        resultado__liberado=True
+    ).count()
+
+    status_grafico = [
+        {
+            'nome': 'Aguardando digitação',
+            'total': pendentes,
+            'classe': 'status-pendente',
+        },
+        {
+            'nome': 'Aguardando liberação',
+            'total': aguardando_liberacao,
+            'classe': 'status-aguardando',
+        },
+        {
+            'nome': 'Liberados',
+            'total': liberados,
+            'classe': 'status-liberado',
+        },
+    ]
+
+    for status in status_grafico:
+        status['percentual'] = (
+            round(status['total'] / total_agendamentos * 100)
+            if total_agendamentos else 0
+        )
+
+    inicio_grafico = inicio_mes
+
+    for _ in range(5):
+        inicio_grafico = (
+            inicio_grafico - timedelta(days=1)
+        ).replace(day=1)
+
+    dados_meses = Agendamento.objects.filter(
+        data__gte=inicio_grafico,
+        data__lt=inicio_proximo_mes
+    ).values(
+        'data__year',
+        'data__month'
+    ).annotate(
+        total=Count('id')
+    ).order_by(
+        'data__year',
+        'data__month'
+    )
+
+    totais_meses = {
+        (item['data__year'], item['data__month']): item['total']
+        for item in dados_meses
+    }
+
+    nomes_meses = [
+        'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
+        'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'
+    ]
+
+    meses_grafico = []
+    mes_atual = inicio_grafico
+
+    for _ in range(6):
+        total = totais_meses.get(
+            (mes_atual.year, mes_atual.month), 0
+        )
+
+        meses_grafico.append({
+            'nome': nomes_meses[mes_atual.month - 1],
+            'total': total,
+        })
+
+        mes_atual = (
+            mes_atual + timedelta(days=32)
+        ).replace(day=1)
+
+    maior_total = max(
+        (mes['total'] for mes in meses_grafico),
+        default=0
+    )
+
+    for mes in meses_grafico:
+        mes['altura'] = (
+            round(mes['total'] / maior_total * 100)
+            if maior_total else 0
+        )
+
     dias = []
     resumo = None
 
@@ -950,8 +1063,8 @@ def relatorios(request):
                 ag.paciente_id,
                 {'paciente': ag.paciente, 'agendamentos': []},
             )
-            grupo['agendamentos'].append(ag)
 
+            grupo['agendamentos'].append(ag)
             pacientes_ids.add(ag.paciente_id)
             por_status[ag.status] += 1
             total += 1
@@ -960,6 +1073,7 @@ def relatorios(request):
             {'data': data, 'pacientes': list(pacientes.values())}
             for data, pacientes in agrupado.items()
         ]
+
         resumo = {
             'total_agendamentos': total,
             'total_pacientes': len(pacientes_ids),
@@ -968,17 +1082,71 @@ def relatorios(request):
             'pendentes': por_status['pendente'],
         }
 
-    hoje = date.today().isoformat()
+    hoje_form = hoje.isoformat()
 
     return render(request, 'relatorios.html', {
         'data_inicio': data_inicio,
         'data_fim': data_fim,
-        'inicio_form': request.GET.get('data_inicio') or hoje,
-        'fim_form': request.GET.get('data_fim') or hoje,
+        'inicio_form': request.GET.get('data_inicio') or hoje_form,
+        'fim_form': request.GET.get('data_fim') or hoje_form,
         'gerado': bool(data_inicio and data_fim),
         'dias': dias,
         'resumo': resumo,
+
+        'pacientes_cadastrados': pacientes_cadastrados,
+        'total_agendamentos': total_agendamentos,
+        'resultados_digitados': resultados_digitados,
+        'aguardando_liberacao': aguardando_liberacao,
+
+        'meses_grafico': meses_grafico,
+        'status_grafico': status_grafico,
     })
+
+
+    # if data_inicio and data_fim:
+    #     agrupado = {}
+    #     pacientes_ids = set()
+    #     por_status = {codigo: 0 for codigo in STATUS_RESULTADO}
+    #     total = 0
+
+    #     for ag in _agendamentos_periodo(data_inicio, data_fim):
+    #         ag.status = _status_resultado(ag)
+    #         ag.status_texto = STATUS_RESULTADO[ag.status]
+
+    #         dia = agrupado.setdefault(ag.data, {})
+    #         grupo = dia.setdefault(
+    #             ag.paciente_id,
+    #             {'paciente': ag.paciente, 'agendamentos': []},
+    #         )
+    #         grupo['agendamentos'].append(ag)
+
+    #         pacientes_ids.add(ag.paciente_id)
+    #         por_status[ag.status] += 1
+    #         total += 1
+
+    #     dias = [
+    #         {'data': data, 'pacientes': list(pacientes.values())}
+    #         for data, pacientes in agrupado.items()
+    #     ]
+    #     resumo = {
+    #         'total_agendamentos': total,
+    #         'total_pacientes': len(pacientes_ids),
+    #         'liberados': por_status['liberado'],
+    #         'aguardando': por_status['aguardando'],
+    #         'pendentes': por_status['pendente'],
+    #     }
+
+    # hoje = date.today().isoformat()
+
+    # return render(request, 'relatorios.html', {
+    #     'data_inicio': data_inicio,
+    #     'data_fim': data_fim,
+    #     'inicio_form': request.GET.get('data_inicio') or hoje,
+    #     'fim_form': request.GET.get('data_fim') or hoje,
+    #     'gerado': bool(data_inicio and data_fim),
+    #     'dias': dias,
+    #     'resumo': resumo,
+    # })
 
 
 @login_required

@@ -1,3 +1,16 @@
+const layoutPrincipal = document.getElementById("layoutPrincipal");
+const btnRecolher = document.getElementById("btnRecolher");
+const iconeRecolher = document.getElementById("iconeRecolher");
+
+btnRecolher.addEventListener("click", function () {
+    const recolhida = layoutPrincipal.classList.toggle("sidebar-recolhida");
+
+    if (recolhida) {
+        iconeRecolher.className = "bi bi-chevron-right";
+    } else {
+        iconeRecolher.className = "bi bi-chevron-left";
+    }
+});
 
 function aplicarTema(tema) {
     document.body.classList.remove("modo-claro", "modo-escuro");
@@ -399,3 +412,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
     setInterval(atualizarConteudo, 10000);
 });
+
+lucide.createIcons();
